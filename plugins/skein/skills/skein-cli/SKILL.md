@@ -125,11 +125,33 @@ skein canvas disconnect "Launch plan" <id>    skein canvas remove "Launch plan" 
 
 A card is named by its id (from `canvas show`), its note's title, a group's label, a link's address or a text card's first line. New cards go to the right of everything unless you give `--x --y` or `--near`. A card is 260 by 160 unless you say. Leave about 60 between cards and 40 between rows; a group adds 28 around its cards.
 
+## Saving your own work into the vault
+
+When you have written something for the person (research, a summary, meeting notes, a plan), put it in their vault as a note, filed the way they file things:
+
+1. `skein overview` (if you have not yet) to see their folders and tags. Pick the folder where such a note belongs (Research, Projects/<name>, Inbox); create one only if nothing fits.
+2. `skein import markdown research.md --folder Research` for a file you wrote, or `skein create "Kafka research" - --folder Research < research.md`. Give it a title that says what it is; check `skein notes` that no note has that title.
+3. Properties and tags the vault already uses: `skein property set "Kafka research" source agent`, `skein tag add "Kafka research" research`.
+4. Connect it: `skein related` and `skein search` for notes on the same subject, then `skein link "Kafka research" "Kafka Streams"`; `skein link-all "Kafka research"` if other notes already name it.
+5. If the person keeps daily notes, `skein capture "Added [[Kafka research]]"`.
+6. Pictures you made: `skein attach chart.png --to "Kafka research"`.
+7. Tell the person where it went (`skein open "Kafka research"` shows it in Skein).
+
+## Skein's settings
+
+```sh
+skein settings                                  # every setting an agent may change, its values, and (Skein open) its current value
+skein settings get text-width
+skein settings set theme paper text-width wide  # Skein applies it and shows the person a banner with Undo
+```
+
+Skein must be open on this vault: the App Store app keeps its settings to itself, so skein asks it through the vault, and if nothing answers in a few seconds the command says so and changes nothing. Change settings only when the person asks, or as one item of a plan they agreed to.
+
 ## In and out
 
 ```sh
 skein export "Plan" pdf --out ~/Desktop          # pdf html markdown rtf; a board: pdf png. Default: Downloads
-skein import markdown ~/Downloads/Bear --folder "From Bear"     # or: import notion export.zip
+skein import markdown ~/Downloads/Bear --folder "From Bear"     # a folder, a .zip, or one .md file; or: import notion export.zip
 skein tidy trash-unused --dry-run                # files no note uses, to the Trash
 skein open "Plan"                                # show it to the person in Skein
 ```

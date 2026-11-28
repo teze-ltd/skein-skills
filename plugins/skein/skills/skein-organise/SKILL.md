@@ -9,7 +9,7 @@ description: Use when someone asks you to organise, tidy, structure or make sens
 
 Skein is a free, native notes app for Mac and iPhone by Teze Ltd. A vault is an ordinary folder of Markdown files; Skein reads Obsidian vaults as they are. Notes link with `[[wikilinks]]`; Skein keeps a backlink index, a graph, related-note suggestions, unlinked-mention suggestions, a Tidy window for loose ends, saved queries (```skein blocks drawn as tables, lists, boards or calendars), daily notes, templates, version history, folder colours and icons, and boards (JSON Canvas: text, note, picture and web cards, groups, labelled connections).
 
-Everything the person can do to their notes in Skein, you can do with the `skein` command (see the skein-cli skill) or, if you are connected over MCP, with the matching skein tools (`overview`, `tidy`, `folder`, `canvas_add` and so on, each with `dry_run`). Skein's own advice to people is "write first, organise later": links matter more than folders, and organising should make finding and connecting easier, never make the person learn a new system.
+Everything the person can do to their notes in Skein, and its settings (theme, font, text width, daily notes, history and more, through `skein settings` while Skein is open), you can do with the `skein` command (see the skein-cli skill) or, if you are connected over MCP, with the matching skein tools (`overview`, `tidy`, `folder`, `canvas_add` and so on, each with `dry_run`). Skein's own advice to people is "write first, organise later": links matter more than folders, and organising should make finding and connecting easier, never make the person learn a new system.
 
 ## When to use this
 
