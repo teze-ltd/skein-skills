@@ -1,0 +1,15 @@
+{
+  "name": "skein-skills",
+  "description": "Skein's agent skills: work in a Markdown vault without breaking its links.",
+  "owner": {
+    "name": "Teze Ltd",
+    "url": "https://skeinnotes.app"
+  },
+  "plugins": [
+    {
+      "name": "skein",
+      "source": "./plugins/skein",
+      "description": "Work safely in a Skein or Obsidian-style Markdown vault: renames that keep links, backlinks, broken links, search and queries through the skein command, plus Skein's Markdown."
+    }
+  ]
+}

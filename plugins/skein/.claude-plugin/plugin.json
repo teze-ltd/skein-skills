@@ -1,0 +1,11 @@
+{
+  "name": "skein",
+  "version": "0.1.0",
+  "description": "Work safely in a Skein or Obsidian-style Markdown vault: renames that keep links, backlinks, broken links, search and queries through the skein command, plus Skein's Markdown.",
+  "author": {
+    "name": "Teze Ltd",
+    "url": "https://skeinnotes.app"
+  },
+  "homepage": "https://skeinnotes.app",
+  "license": "MIT"
+}
