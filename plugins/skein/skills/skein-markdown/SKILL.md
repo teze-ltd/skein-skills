@@ -76,10 +76,14 @@ columns: title, status, due
 
 Every line is optional. An empty block lists every note.
 
-## Canvases
+## Boards (canvases)
 
-`.canvas` files are JSON Canvas boards (Obsidian's format). A card that shows a note names it by vault path. `skein rename` and `skein move` update those cards. Edit the JSON by hand only when asked.
+`.canvas` files are JSON Canvas boards (Obsidian's format): text cards (Markdown), note cards (a vault path), picture and file cards, web link cards, groups (a labelled rectangle; a card belongs to a group by sitting inside it), and connections between cards with optional labels, colours, sides and arrowheads. Colours are `1` to `6` (Skein calls them clay, ochre, sage, steel, plum, slate) or a hex value. Skein adds shapes (pill, circle, diamond, database) under `styleAttributes.shape`.
+
+Change boards with `skein canvas` (see skein-cli), not by editing the JSON: the commands keep ids, z-order and other tools' keys intact, and keep a version. `skein rename`, `skein move` and `skein folder rename|move` update note cards.
 
 ## Folders Skein uses
 
-`attachments/` for pasted files and `templates/` for templates, unless the person has chosen others. Skein keeps nothing of its own inside the vault: no `.skein` folder, no index files.
+`attachments/` for pasted files and `templates/` for templates, unless the person has chosen others. Templates can ask questions with `{{prompt:Label}}` and fill `{{title}}`, `{{date}}`, `{{time}}`, `{{folder}}`; `{{cursor}}` marks where typing starts. A writing goal is the `word-goal` property.
+
+Skein keeps its index, history and settings outside the vault. The one file it keeps inside is `.skein/folders.json`, the folder colours and icons, so they travel with the vault.

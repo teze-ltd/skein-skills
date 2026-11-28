@@ -4,9 +4,11 @@ Let Claude Code, Codex, Cursor and other agents work in your notes without break
 
 A vault is a folder of Markdown files joined by `[[links]]`. An agent that renames `Plan.md` with `mv` leaves every `[[Plan]]` in your vault pointing at nothing. `skein` is the engine from [Skein](https://skeinnotes.app), the native Mac notes app, on the command line. It renames a note and rewrites every link to it in one step. It answers backlinks, broken links and orphans from an index instead of reading every file, and it keeps a version of anything it changes. The Skein app does not need to be open, or even installed. It works on any Obsidian-style vault.
 
+What a person does in Skein, an agent can do with `skein`: write and edit notes, apply formatting the way the Format menu does, edit tables (add a column, sort, set a cell), tick tasks, tag and rename tags, link mentions, use templates, create, rename, move, colour and give icons to folders, build boards (cards, groups, labelled connections, colours, shapes), and export to PDF, HTML, rich text, Markdown or PNG with the app's own renderers. `skein help` lists it all.
+
 This repository holds:
 
-- **Agent skills** (`plugins/skein/skills`): `skein-cli` teaches an agent to use the command; `skein-markdown` teaches Skein's Markdown (links, embeds, properties, queries).
+- **Agent skills** (`plugins/skein/skills`): `skein-cli` teaches an agent every command; `skein-markdown` teaches Skein's Markdown (links, embeds, properties, queries, boards); `skein-organise` tells the agent what Skein is and gives it a routine to look over a vault and propose improvements (folders, colours and icons, tags, links, boards) as a plan you approve before anything changes.
 - **Releases**: the signed, notarised `skein` binary for macOS 14 or later (Apple silicon and Intel).
 
 ## Install the command
@@ -16,7 +18,7 @@ brew install teze-ltd/tap/skein
 skein --version
 ```
 
-Or download `skein-<version>-macos.zip` from [Releases](https://github.com/teze-ltd/skein-skills/releases), unzip it, and put `skein` somewhere on your `PATH`.
+Or download `skein-<version>-macos.zip` from [Releases](https://github.com/teze-ltd/skein-skills/releases), unzip it, and put the `skein` folder somewhere permanent with `skein/skein` on your `PATH` (the maths fonts for PDF export sit beside the binary).
 
 ## Install the skills
 
@@ -49,6 +51,8 @@ Or copy the folders in `plugins/skein/skills/` into your agent's skills folder (
   }
 }
 ```
+
+Every command is a tool, except `attach` and `import`: they copy files from elsewhere on your Mac into the vault, which a model connected only through MCP should not be able to do. Exports over MCP go to your Downloads folder.
 
 ## Keeping your own notes yours
 

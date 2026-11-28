@@ -9,7 +9,7 @@
     {
       "name": "skein",
       "source": "./plugins/skein",
-      "description": "Work safely in a Skein or Obsidian-style Markdown vault: renames that keep links, backlinks, broken links, search and queries through the skein command, plus Skein's Markdown."
+      "description": "Everything a person can do in Skein, for an agent: notes, formatting, tables, tasks, tags, links, templates, folders, boards and exports through the skein command, with links kept intact; Skein's Markdown; and a routine for organising a vault."
     }
   ]
 }
