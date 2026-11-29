@@ -26,7 +26,7 @@ Missing: suggest `brew install teze-ltd/tap/skein` (macOS 14 or later). Without 
 | 0 | Done | |
 | 1 | Failed, or done in part (`notReached`) | Tell the person |
 | 2 | Not found, or the name fits several | Pick from `candidates` and retry |
-| 3 | Refused: outside the folders you may write to, or it would overwrite | **Stop and ask.** Never work around it |
+| 3 | Refused: read-only, outside the folders you may write to, a private folder, or it would overwrite | **Stop and ask.** Never work around it |
 | 64 | Usage | `skein help` |
 
 Name a note by path (`Projects/Plan.md`), title (`Plan`), alias, or `[[link]]`. A board the same way (`"Roadmap"` finds `Roadmap.canvas`).
@@ -169,8 +169,9 @@ Boards keep versions too. For a rename, restore the notes whose links changed, t
 
 1. Never rename, move or delete notes or folders with `mv`, `rm` or file tools, and never edit `.canvas` JSON by hand. Use skein, so links and cards follow.
 2. Exit 3 means the person limited where you may write. Do not widen `--allow`, unset `SKEIN_ALLOW`, or go round it. Ask.
-3. Before a change that touches several files (a folder move, a tag rename, link-all, a reorganisation), run it with `--dry-run`, show the person the plan, and wait for a yes.
-4. Do not give a note a title another note already has; the reply warns you if you do.
-5. Keep the person's words: prefer append, replace and format over rewriting a whole note.
-6. After a batch, show `skein log` or say what changed.
-7. To organise a vault, or when the person asks what you can do with their notes, follow the skein-organise skill.
+3. Some folders are private: skein leaves them out of every answer and says "(private)" where a link goes into one. Never open, list or search them with other tools (`cat`, `ls`, `grep`, file readers), and never edit `.skein/agents.json`. The person set that in Skein; respect it.
+4. Before a change that touches several files (a folder move, a tag rename, link-all, a reorganisation), run it with `--dry-run`, show the person the plan, and wait for a yes.
+5. Do not give a note a title another note already has; the reply warns you if you do.
+6. Keep the person's words: prefer append, replace and format over rewriting a whole note.
+7. After a batch, show `skein log` or say what changed.
+8. To organise a vault, or when the person asks what you can do with their notes, follow the skein-organise skill.
